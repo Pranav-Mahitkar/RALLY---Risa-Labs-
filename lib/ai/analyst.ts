@@ -22,7 +22,7 @@ export type GenerateFn = (req: { model: string; contents: Content[]; config: Gen
 let client: GoogleGenAI | null = null;
 function defaultGenerate(): GenerateFn {
   if (!isGeminiConfigured()) throw new AiNotConfiguredError();
-  client ??= new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY! });
+  client ??= new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY!, httpOptions: { apiVersion: process.env.GEMINI_API_VERSION ?? "v1beta" } });
   return async (req) => {
     const r = await client!.models.generateContent(req);
     return { functionCalls: r.functionCalls, text: r.text, candidates: r.candidates };
