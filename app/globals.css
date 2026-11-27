@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+/*
+  RALLY design tokens — "festival run sheet".
+  Canvas is card-stock off-white; ink is near-black graphite; electric lime is
+  the single accent (used as a fill behind ink, never as text on the canvas);
+  coral marks risk. Data labels and operational metadata use IBM Plex Mono.
+*/
+@theme {
+  --color-canvas: #efeee8;
+  --color-paper: #fbfaf6;
+  --color-sunk: #e6e4dc;
+  --color-ink: #1a1b18;
+  --color-ink-2: #45463f;
+  --color-ink-3: #7b7c72;
+  --color-rule: #d6d4c8;
+  --color-rule-2: #c3c1b3;
+  --color-lime: #c8f03c;
+  --color-lime-deep: #6e8f00;
+  --color-lime-wash: #eef9c8;
+  --color-coral: #f2593a;
+  --color-coral-ink: #b3321a;
+  --color-coral-wash: #fde4dc;
+  --color-amber: #e9a23b;
+  --color-amber-wash: #fbefd7;
+  --color-sky: #2e72c9;
+  --color-good: #3c7a10;
+
+  --font-sans: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 5px;
+}
+
+@layer base {
+  html { background: var(--color-canvas); color: var(--color-ink); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  body { font-family: var(--font-sans); font-variation-settings: "opsz" 14; font-size: 14px; line-height: 1.45; }
+  ::selection { background: var(--color-lime); color: var(--color-ink); }
+  :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+  h1, h2, h3 { font-variation-settings: "opsz" 36; letter-spacing: -0.01em; }
+  table { font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+}
+
+@layer components {
+  .mono { font-family: var(--font-mono); font-feature-settings: "zero" 0; letter-spacing: 0; }
+  .num { font-variant-numeric: tabular-nums; }
+  .display { font-variation-settings: "opsz" 96, "wdth" 75; font-weight: 700; letter-spacing: -0.02em; line-height: 0.92; }
+  .panel { background: var(--color-paper); border: 1px solid var(--color-rule); border-radius: var(--radius-md); }
+  .panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 14px 16px 10px; border-bottom: 1px solid var(--color-rule); }
+  .panel-title { font-size: 15px; font-weight: 650; }
+  .meta { font-family: var(--font-mono); font-size: 11px; color: var(--color-ink-3); }
+  .hatch { background-image: repeating-linear-gradient(135deg, transparent 0 5px, rgba(26,27,24,.09) 5px 6px); }
+  .tape { background: var(--color-lime); color: var(--color-ink); }
+  .link { text-decoration: underline; text-decoration-color: var(--color-rule-2); text-underline-offset: 3px; }
+  .link:hover { text-decoration-color: var(--color-ink); }
+  .md :where(p, ul, ol, table) { margin: 0 0 0.6em; }
+  .md :where(ul) { list-style: disc; padding-left: 1.2em; }
+  .md :where(ol) { list-style: decimal; padding-left: 1.2em; }
+  .md :where(li) { margin: 0.15em 0; }
+  .md :where(strong) { font-weight: 650; }
+  .md :where(table) { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .md :where(th) { text-align: left; font-family: var(--font-mono); font-size: 11px; font-weight: 500; color: var(--color-ink-3); border-bottom: 1px solid var(--color-rule-2); padding: 4px 8px 4px 0; }
+  .md :where(td) { border-bottom: 1px solid var(--color-rule); padding: 4px 8px 4px 0; font-variant-numeric: tabular-nums; }
+  .md :where(code) { font-family: var(--font-mono); font-size: 12px; background: var(--color-sunk); padding: 0 3px; border-radius: 2px; }
+  .md :where(h1, h2, h3, h4) { font-weight: 650; margin: 0.6em 0 0.3em; font-size: 14px; }
+}
+
+/* single orchestrated page-load moment: the turnstile meter fills once */
+@keyframes meter-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.meter-fill { transform-origin: left center; animation: meter-fill 900ms cubic-bezier(.2,.7,.1,1) both; }
+@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.pulse-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
